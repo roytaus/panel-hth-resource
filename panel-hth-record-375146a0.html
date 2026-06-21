@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>华体会 · 简明访问指南</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f9fc;
+      color: #1d2b3a;
+      line-height: 1.6;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 首页横幅 hero */
+    .hero {
+      background: linear-gradient(145deg, #0f2a38 0%, #1c4b5e 100%);
+      border-radius: 36px 36px 24px 24px;
+      padding: 2.5rem 1.8rem 3rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 12px 28px rgba(12, 60, 70, 0.20);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 20%, rgba(80, 200, 180, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #ebf7f5;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #b6dad6;
+      border-left: 4px solid #5fc5b0;
+      padding-left: 1rem;
+      margin-top: 0.3rem;
+      max-width: 90%;
+    }
+
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(90, 190, 170, 0.35);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      color: #daf0ec;
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    /* 网格卡片区 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2.5rem 0 2.2rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 1.8rem 1.5rem 1.9rem;
+      box-shadow: 0 4px 12px rgba(22, 70, 78, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.2s;
+      border: 1px solid #deedec;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(28, 90, 85, 0.10);
+      border-color: #99cfc7;
+    }
+
+    .card .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      width: 3rem;
+      height: 3rem;
+      background: #dff3f0;
+      border-radius: 18px;
+      margin-bottom: 0.9rem;
+      color: #1b6255;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 550;
+      margin-bottom: 0.5rem;
+      color: #173d3a;
+      letter-spacing: -0.01em;
+    }
+
+    .card p, .card .text-sm {
+      font-size: 0.95rem;
+      color: #2d464a;
+    }
+
+    .highlight-link {
+      color: #1e7f72;
+      font-weight: 520;
+      text-decoration: none;
+      border-bottom: 1.5px dashed #7bc1b5;
+      transition: border 0.2s, color 0.2s;
+    }
+
+    .highlight-link:hover {
+      color: #0f5246;
+      border-bottom-style: solid;
+    }
+
+    /* 段落介绍 - 三段自然 */
+    .intro-section {
+      margin: 1.8rem 0 2.4rem;
+    }
+
+    .intro-block {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      padding: 1.6rem 1.5rem;
+      border-radius: 28px;
+      margin-bottom: 1.6rem;
+      border: 1px solid #d7eae7;
+    }
+
+    .intro-block p {
+      margin-bottom: 0.6rem;
+    }
+
+    .intro-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-mini {
+      background: #e4f3ef;
+      border-radius: 28px;
+      padding: 1.6rem 1.5rem;
+      margin: 2rem 0 2.4rem;
+    }
+
+    .faq-mini h4 {
+      font-weight: 550;
+      font-size: 1.1rem;
+      color: #13534a;
+      margin-bottom: 0.7rem;
+    }
+
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #c1ddd6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.5rem;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #1c4941;
+      min-width: 6.5rem;
+    }
+
+    .faq-a {
+      color: #2b5a54;
+    }
+
+    /* 页尾 */
+    .page-footer {
+      margin-top: 3.4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #c7dbd6;
+      text-align: center;
+      color: #3b615b;
+      font-size: 0.9rem;
+    }
+
+    .page-footer a {
+      color: #1e7367;
+      text-decoration: none;
+      font-weight: 480;
+    }
+
+    .page-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      margin-top: 0.6rem;
+      background: transparent;
+      border: 1.5px solid #479e8f;
+      color: #135f54;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 480;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      background: #459787;
+      color: white;
+      border-color: #3b8377;
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 1.8rem 1.2rem 2rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .card {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- hero 横幅 -->
+  <div class="hero">
+    <h1>华体会 · 日常指南</h1>
+    <div class="sub">从熟悉到信任，从界面到体验 —— 一份真正用得上的访问备忘</div>
+    <div class="badge-grid">
+      <span class="badge">📌 简明指引</span>
+      <span class="badge">🎯 实用提醒</span>
+      <span class="badge">🧩 移动友好</span>
+    </div>
+  </div>
+
+  <!-- 网格卡片：特点/场景 -->
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>找到入口并不难</h3>
+      <p>大多数人第一次接触 <a href="https://panel--hth.com" class="highlight-link">华体会</a> 时，最先注意到的是它的清爽布局。蓝色和绿色交替出现，导航直接，不绕弯子。你几乎不需要教程就能开始。</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>手机与桌面兼顾</h3>
+      <p>自适应设计让任何屏幕都显得从容。卡片、按钮、字体在移动端一样清晰。用手机打开 <a href="https://panel--hth.com" class="highlight-link">华体会</a>，体验几乎没有缩水。</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>安全提醒先知道</h3>
+      <p>保持浏览器为最新版本，使用私人网络时注意环境。如果你习惯保存书签，建议固定 <strong>panel--hth.com</strong> 这个地址，避免误入仿冒站点。</p>
+    </div>
+  </div>
+
+  <!-- 三段自然介绍（背景 + 场景 + 提醒） -->
+  <div class="intro-section">
+    <div class="intro-block">
+      <p><strong>背景：</strong> 在各类数字服务里，<a href="https://panel--hth.com" class="highlight-link">华体会</a> 一直保持着简约的路线。没有繁杂的弹窗，没有突然的跳转。你看到的卡片和列表，基本就是它的全部面貌。对于只想快速确认信息的人来说，这很友好。</p>
+    </div>
+    <div class="intro-block">
+      <p><strong>实际场景：</strong> 比如周末午后，随手打开手机，想看看有什么新动态。不需要反复登录，不需要翻找菜单。从首页就能看到主要模块。许多人正是因为这种“低门槛”而习惯用它来浏览日常内容。</p>
+    </div>
+    <div class="intro-block">
+      <p><strong>访问提醒：</strong> 无论使用电脑还是手机，建议通过官方渠道进入。如果你是通过搜索找到的，留意网址是否准确。把 <a href="https://panel--hth.com" class="highlight-link">华体会</a> 加入浏览器收藏夹，下次访问会更快、更安心。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要卡片 -->
+  <div class="faq-mini">
+    <h4>📋 常见疑问 · 摘要</h4>
+    <div class="faq-item">
+      <span class="faq-q">需要注册吗？</span>
+      <span class="faq-a">部分区域可直接浏览，但个性化功能建议完成简单注册。</span>
+    </div>
+    <div class="faq-item">
+      <span class="faq-q">有手机应用吗？</span>
+      <span class="faq-a">当前版本以自适应网页为主，移动浏览器体验流畅。</span>
+    </div>
+    <div class="faq-item">
+      <span class="faq-q">链接失效怎么办？</span>
+      <span class="faq-a">核对域名 <code>panel--hth.com</code>，避免混淆字母与符号。</span>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 -->
+  <div class="page-footer">
+    <p>想直接体验？ 试试打开 <a href="https://panel--hth.com" class="highlight-link">华体会</a>，感受它的直观结构。</p>
+    <p style="margin-top: 0.6rem; font-size: 0.85rem; color: #4a7a72;">建议使用现代浏览器，保持连接稳定。</p>
+    <a href="https://panel--hth.com" class="btn-ghost">华体会</a>
+    <p style="margin-top: 1.4rem; font-size: 0.8rem; opacity: 0.6;">&mdash; 杂志专题 · 简明访问提醒 &mdash;</p>
+  </div>
+</div>
+</body>
+</html>
